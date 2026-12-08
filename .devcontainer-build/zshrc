@@ -55,8 +55,7 @@ setup-asf-gerrit-remote() {
   echo "asf-gerrit remote:"
   git remote -v | grep asf-gerrit
   echo
-  popd
-  echo
+
   echo "Add this SSH public key to Gerrit: "
   cat "${HOME}/.ssh/id_ed25519.pub"
   echo
@@ -170,15 +169,15 @@ alias gc="git commit -v"
 alias gd="git diff"
 alias grv="git remote -v"
 alias gs="git status"
-alias critique='pushd "${IMPALA_HOME}" && ./bin/jenkins/critique-gerrit-review.py --dryrun; popd'
-alias restart-minicluster='pushd "${IMPALA_HOME}" && ./testdata/bin/run-all.sh; popd'
-alias restart-hdfs='pushd "${IMPALA_HOME}" && ./testdata/bin/run-mini-dfs.sh; popd'
-alias restart-hive='pushd "${IMPALA_HOME}" && ./testdata/bin/run-hive-server.sh; popd'
+alias critique='pushd "${IMPALA_HOME}" && ./bin/jenkins/critique-gerrit-review.py --dryrun'
+alias restart-minicluster='pushd "${IMPALA_HOME}" && ./testdata/bin/run-all.sh'
+alias restart-hdfs='pushd "${IMPALA_HOME}" && ./testdata/bin/run-mini-dfs.sh'
+alias restart-hive='pushd "${IMPALA_HOME}" && ./testdata/bin/run-hive-server.sh'
 alias push-asf-gerrit-draft="git push asf-gerrit HEAD:refs/drafts/master"
 alias push-asf-gerrit-publish="git push asf-gerrit HEAD:refs/for/master"
-alias build-fe="pushd \${IMPALA_HOME} && make -j\${IMPALA_BUILD_THREADS} java; popd"
-alias build-be="pushd \${IMPALA_HOME} && make -j\${IMPALA_BUILD_THREADS} impalad; popd"
-alias build-all="pushd \${IMPALA_HOME} && ./buildall.sh -skiptests -noclean; popd"
+alias build-fe="pushd \${IMPALA_HOME} && make -j\${IMPALA_BUILD_THREADS} java"
+alias build-be="pushd \${IMPALA_HOME} && make -j\${IMPALA_BUILD_THREADS} impalad"
+alias build-all="pushd \${IMPALA_HOME} && ./buildall.sh -skiptests -noclean"
 
 help() {
   # Define colors
